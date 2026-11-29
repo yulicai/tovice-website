@@ -3,79 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Get help with your TOVICE purse organizer. Tell us about your order and prepare an email to our support team.">
+  <meta name="description" content="Get help with your TOVICE organizer, find return options, or share a suggestion. One step at a time.">
   <meta name="referrer" content="no-referrer">
   <title>Product Support · TOVICE</title>
   <style>
-    :root { color-scheme: light; --ink:#174f53; --muted:#526c6e; --paper:#f7f5f0; --line:#d6dfd9; --accent:#e9f1ed; }
+    :root { color-scheme:light; --ink:#174f53; --muted:#526c6e; --paper:#f7f5f0; --line:#d6dfd9; --accent:#e9f1ed; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; line-height:1.5; }
     button,input,textarea { font:inherit; }
-    button,a,input,textarea { -webkit-tap-highlight-color:transparent; }
+    button,a,input,textarea { -webkit-tap-highlight-color:transparent; outline-offset:4px; }
     a { color:var(--ink); text-underline-offset:4px; }
-    button,a,input,textarea { outline-offset:5px; }
     :focus-visible { outline:3px solid #b27b25; }
     [hidden] { display:none !important; }
-    .page { max-width:620px; padding:32px 24px 24px; margin:auto; }
-    header { display:flex; align-items:center; justify-content:space-between; padding-bottom:28px; border-bottom:1px solid var(--line); }
+    .page { max-width:660px; padding:28px 24px; margin:auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:22px; border-bottom:1px solid var(--line); }
     .brand { font-size:24px; font-weight:750; letter-spacing:.12em; }
     .header-label { font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
-    .intro { padding:32px 0 26px; }
-    .eyebrow { margin:0 0 9px; font-size:12px; font-weight:650; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
-    h1 { margin:0 0 12px; font-size:clamp(32px,7.5vw,42px); line-height:1.15; letter-spacing:-.045em; font-weight:650; }
-    .intro p:last-child { color:var(--muted); max-width:470px; margin:0; font-size:16px; }
+    .intro { padding:27px 0 23px; }
+    .mission { margin:0 0 18px; font-size:16px; font-weight:600; }
+    h1 { margin:0 0 10px; font-size:clamp(30px,7.5vw,40px); line-height:1.15; letter-spacing:-.04em; font-weight:650; }
+    .intro p:last-child { color:var(--muted); margin:0; font-size:16px; }
     .card { background:white; border:1px solid var(--line); border-radius:18px; padding:28px; }
-    .steps { display:flex; align-items:center; gap:10px; margin:0 0 25px; font-size:12px; color:var(--muted); }
-    .steps strong { color:var(--ink); font-weight:650; }
-    .steps .line { width:28px; height:1px; background:var(--line); }
-    fieldset { padding:0; margin:0 0 27px; border:0; min-width:0; }
-    legend,.field-label { padding:0; margin:0 0 10px; font-size:16px; font-weight:650; }
-    .reason-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
-    .request-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
-    .request-choice { position:relative; justify-content:center; text-align:center; }
-    .request-choice input { position:absolute; opacity:0; width:1px !important; height:1px !important; }
-    .request-choice:has(input:focus-visible) { outline:3px solid #b27b25; outline-offset:3px; }
-    .choice { display:flex; align-items:center; gap:9px; border:1px solid var(--line); border-radius:10px; min-height:51px; padding:11px; cursor:pointer; font-size:14px; color:var(--ink); }
+    .progress-meta { display:flex; justify-content:space-between; gap:16px; align-items:baseline; margin-bottom:10px; font-size:14px; }
+    #step-count { font-weight:650; white-space:nowrap; }
+    #step-label { color:var(--muted); text-align:right; }
+    progress { display:block; width:100%; height:6px; border:0; border-radius:20px; overflow:hidden; background:var(--accent); color:var(--ink); accent-color:var(--ink); }
+    progress::-webkit-progress-bar { background:var(--accent); border-radius:20px; }
+    progress::-webkit-progress-value { background:var(--ink); border-radius:20px; }
+    progress::-moz-progress-bar { background:var(--ink); border-radius:20px; }
+    #progress-header { margin-bottom:28px; }
+    fieldset { border:0; padding:0; margin:0; min-width:0; }
+    h2,.question { display:block; padding:0; margin:0 0 12px; font-size:25px; line-height:1.25; letter-spacing:-.025em; font-weight:650; }
+    h2:focus { outline:none; }
+    .step-intro { margin:0 0 20px; color:var(--muted); font-size:16px; }
+    .choice-grid { display:grid; gap:10px; }
+    .compact { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .choice { display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:10px; min-height:54px; padding:13px 14px; cursor:pointer; font-size:16px; }
     .choice:has(input:checked) { border-color:var(--ink); background:var(--accent); box-shadow:inset 0 0 0 1px var(--ink); }
-    .choice input { margin:0; width:17px; height:17px; flex-shrink:0; accent-color:var(--ink); }
-    .field { margin:0 0 25px; }
-    .size-offer { padding:19px; margin:0 0 25px; border-radius:12px; background:var(--accent); border:1px solid var(--line); }
-    .size-offer h2 { font-size:20px; margin:0 0 9px; }
-    .size-offer p { margin:0 0 12px; font-size:14px; }
-    .size-offer .choice { background:white; font-weight:600; }
-    .size-offer .hint { font-size:12px; margin:10px 0 0; }
-    .field-label { display:block; }
-    .optional { font-size:13px; font-weight:400; color:var(--muted); }
-    input[type=text],textarea { display:block; width:100%; border:1px solid #a4b6b1; border-radius:9px; padding:12px 13px; background:#fff; color:#223e40; font-size:16px; }
-    textarea { resize:vertical; min-height:110px; line-height:1.55; }
+    .choice:has(input:focus-visible) { outline:3px solid #b27b25; outline-offset:3px; }
+    .choice input { margin:0; width:18px; height:18px; flex-shrink:0; accent-color:var(--ink); }
+    .choice small { display:block; margin-top:3px; color:var(--muted); font-size:13px; }
+    .sub-question { margin-top:24px; }
+    .sub-question legend,.field-label { display:block; padding:0; margin:0 0 10px; font-weight:600; font-size:16px; }
+    .optional { font-weight:400; color:var(--muted); font-size:14px; }
+    input[type=text],textarea { display:block; width:100%; border:1px solid #a4b6b1; border-radius:9px; padding:13px; background:#fff; color:#223e40; font-size:16px; }
+    textarea { resize:vertical; min-height:120px; line-height:1.55; }
     input::placeholder,textarea::placeholder { color:#637773; opacity:1; }
-    .hint { display:block; margin:7px 0 0; color:var(--muted); font-size:12px; line-height:1.55; }
-    .button { display:flex; justify-content:center; align-items:center; gap:12px; width:100%; min-height:52px; padding:13px 18px; border:1px solid var(--ink); border-radius:9px; background:var(--ink); color:white; font-size:16px; font-weight:600; cursor:pointer; text-decoration:none; }
+    .hint { margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.55; }
+    .note { border-radius:10px; background:var(--accent); padding:18px; margin:0 0 20px; }
+    .note p { margin:0; }
+    .note p + p { margin-top:10px; }
+    .button { display:flex; justify-content:center; align-items:center; text-align:center; width:100%; min-height:52px; padding:13px 18px; border:1px solid var(--ink); border-radius:9px; background:var(--ink); color:white; font-size:16px; font-weight:600; cursor:pointer; text-decoration:none; }
     .button:hover { background:#103e41; }
-    .button:disabled { opacity:.5; cursor:wait; }
-    .button.secondary { margin-top:12px; color:var(--ink); background:white; }
+    .button.secondary { color:var(--ink); background:white; }
     .button.secondary:hover { background:var(--accent); }
-    .button-note { text-align:center; margin:11px 0 0; color:var(--muted); font-size:12px; }
-    .back { display:inline-block; border:0; padding:0; background:none; color:var(--ink); text-decoration:underline; text-underline-offset:4px; cursor:pointer; font-size:13px; margin-bottom:23px; min-height:24px; }
-    h2 { font-size:25px; line-height:1.2; letter-spacing:-.025em; margin:0 0 10px; font-weight:650; }
-    .preview-intro { color:var(--muted); font-size:14px; margin:0 0 23px; }
-    .email-label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.08em; margin:0 0 5px; }
-    .recipient { font-size:15px; margin:0 0 18px; overflow-wrap:anywhere; }
-    .subject { font-size:14px; margin:0 0 16px; overflow-wrap:anywhere; }
-    #email-body { font-size:14px; min-height:260px; background:#fafbf9; margin-bottom:20px; }
-    details { margin-top:20px; padding-top:17px; border-top:1px solid var(--line); font-size:13px; }
-    summary { cursor:pointer; padding:3px 0; }
-    details p { margin:12px 0 8px; color:var(--muted); }
-    #copy-status { color:var(--ink); font-size:13px; margin:8px 0 0; }
-    #copy-status:empty { display:none; }
-    .mission { margin:0 0 24px; font-size:17px; font-weight:650; color:var(--ink); letter-spacing:-.01em; }
-    .field-error { margin:7px 0 0; color:#a33324; font-size:13px; }
-    input[aria-invalid=true] { border-color:#a33324; }
-    footer { text-align:center; padding:25px 10px 0; color:var(--muted); font-size:12px; }
+    .navigation { display:flex; align-items:center; gap:12px; margin-top:28px; }
+    .back { flex:0 0 auto; padding:13px 14px; min-height:52px; border:0; border-radius:9px; background:transparent; color:var(--ink); cursor:pointer; font-size:16px; }
+    .back:hover { background:var(--accent); }
+    .button-note { text-align:center; margin:12px 0 0; color:var(--muted); font-size:13px; }
+    .text-button { border:0; background:none; color:var(--ink); text-decoration:underline; text-underline-offset:4px; padding:10px 0; min-height:44px; cursor:pointer; font-size:14px; }
+    .field-error { margin:16px 0 0; color:#a33324; font-size:14px; }
+    .field-error:focus { outline:none; }
+    .stack { display:grid; gap:12px; margin-top:20px; }
+    .message { font-size:14px; min-height:210px; background:#fafbf9; }
+    .refund-options { display:grid; gap:22px; margin-top:24px; }
+    .return-contact { margin-top:28px; padding-top:22px; border-top:1px solid var(--line); text-align:center; }
+    .return-contact p { margin:0 0 5px; font-size:14px; color:var(--muted); }
+    .return-contact a { display:inline-block; padding:8px 0; min-height:44px; overflow-wrap:anywhere; }
+    ol { padding-left:22px; }
+    li + li { margin-top:7px; }
+    .copy-status { color:var(--ink); }
+    .copy-status:empty { display:none; }
+    .return-link { margin:20px 0 0; padding-top:18px; border-top:1px solid var(--line); text-align:center; }
+    footer { text-align:center; padding:22px 4px 0; color:var(--muted); font-size:12px; }
     footer p { margin:0 0 8px; }
-    footer a { font-size:14px; overflow-wrap:anywhere; }
-    .small-print { margin:20px 0 0; font-size:11px; color:var(--muted); }
-    @media(max-width:420px) { .page { padding:23px 18px; } header { padding-bottom:21px; } .brand { font-size:21px; } .header-label { font-size:10px; } .intro { padding:26px 0 23px; } .card { padding:22px 18px; } .choice { padding:10px 8px; font-size:13px; gap:7px; } }
+    @media(max-width:420px) { .page { padding:20px 16px; } header { padding-bottom:18px; } .brand { font-size:21px; } .intro { padding:22px 0 20px; } .mission { font-size:14px; margin-bottom:14px; } .card { padding:23px 19px; } h2,.question { font-size:23px; } .choice { padding:12px; } }
     @media(prefers-reduced-motion:no-preference) { .button,.choice { transition:background-color .15s; } }
   </style>
 </head>
@@ -85,209 +87,358 @@
     <main>
       <section class="intro">
         <p class="mission">Less time searching. More time exploring.</p>
-        <p class="eyebrow">For your purse organizer</p>
         <h1>How can we help?</h1>
-        <p><strong>180-day free returns &amp; exchanges.</strong><br>Provided directly by TOVICE. Tell us how we can help with your organizer.</p>
+        <p>Let’s find the next step together. One question at a time.</p>
       </section>
-      <section class="card" aria-label="Contact support">
+      <section class="card" aria-label="Product support">
+        <div id="progress-header" hidden>
+          <div class="progress-meta" aria-live="polite" aria-atomic="true"><span id="step-count"></span><span id="step-label"></span></div>
+          <progress id="step-progress" value="1" max="4" aria-label="Support request progress"></progress>
+        </div>
         <form id="support-form" novalidate hidden>
-          <div class="steps" aria-label="Step 1 of 2"><strong>01 · Your details</strong><span class="line" aria-hidden="true"></span><span>02 · Your email</span></div>
-          <fieldset>
-            <legend>What would you like to do?</legend>
-            <div class="request-grid">
-              <label class="choice request-choice"><input type="radio" name="request" value="Return" required><span>Return</span></label>
-              <label class="choice request-choice"><input type="radio" name="request" value="Exchange" required><span>Exchange</span></label>
-              <label class="choice request-choice"><input type="radio" name="request" value="Other" required><span>Other</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>What’s the issue?</legend>
-            <div class="reason-grid">
-              <label class="choice"><input type="radio" name="reason" value="The organizer is too large" required><span>Too large</span></label>
-              <label class="choice"><input type="radio" name="reason" value="The organizer is too small" required><span>Too small</span></label>
-              <label class="choice"><input type="radio" name="reason" value="The material is too soft" required><span>Too soft</span></label>
-              <label class="choice"><input type="radio" name="reason" value="There is a quality issue" required><span>Quality issue</span></label>
-              <label class="choice"><input type="radio" name="reason" value="I do not like the material" required><span>I don’t like the material</span></label>
-              <label class="choice"><input type="radio" name="reason" value="Something else" required><span>Something else</span></label>
-            </div>
-          </fieldset>
-          <section class="size-offer" id="size-offer" aria-labelledby="size-offer-title" hidden>
-            <h2 id="size-offer-title">Let’s find a better fit.</h2>
-            <p>Share a product suggestion directly with us, and we’ll send you a different size for free. You can keep the organizer you already have.</p>
-            <label class="choice" id="size-offer-choice" hidden><input type="checkbox" id="size-swap" name="size-swap"><span>I’d like to try a different size.</span></label>
-            <p class="hint" id="size-offer-switch">To request this offer, choose Exchange above.</p>
-            <p class="hint">Your suggestions go privately to our team and help us improve future organizers.</p>
-          </section>
-          <div class="field">
-            <label class="field-label" for="customer-name">Your name</label>
-            <input type="text" id="customer-name" name="customer-name" maxlength="100" placeholder="The name you’d like us to use" autocomplete="name" autocapitalize="words" spellcheck="false" aria-describedby="name-hint name-error" required>
-            <p class="hint" id="name-hint">We’ll use this name to address you and sign your email.</p>
-            <p class="field-error" id="name-error" hidden></p>
+          <div id="screen"></div>
+          <p class="field-error" id="form-error" role="alert" tabindex="-1" hidden></p>
+          <div class="navigation">
+            <button class="back" id="previous-step" type="button" hidden>Back</button>
+            <button class="button" id="next-step" type="submit">Continue</button>
           </div>
-          <div class="field">
-            <label class="field-label" for="order">Amazon order number</label>
-            <input type="text" id="order" name="order" maxlength="60" pattern="[0-9]{3}-[0-9]{7}-[0-9]{7}" placeholder="123-1234567-1234567" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="order-hint order-error" required>
-            <p class="hint" id="order-hint">In Amazon, go to <strong>Your Orders</strong>, select your purchase, then open <strong>Order Details</strong>. You can also find the number in your order confirmation email.</p>
-            <p class="field-error" id="order-error" hidden></p>
-          </div>
-          <div class="field">
-            <label class="field-label" for="notes"><span id="notes-label">Anything else?</span> <span class="optional" id="notes-optional">(optional)</span></label>
-            <textarea id="notes" name="notes" maxlength="500" rows="3" placeholder="Share a suggestion or tell us a little more…" aria-describedby="notes-hint"></textarea>
-            <p class="hint" id="notes-hint">Up to 500 characters. Please leave out payment details.</p>
-          </div>
-          <button class="button" type="submit">Prepare my email <span aria-hidden="true">→</span></button>
-          <p class="button-note">Review your message before opening your email app.</p>
+          <p class="button-note" id="next-hint">Only a few steps, based on what you need.</p>
         </form>
-        <section id="email-preview" aria-labelledby="preview-title" hidden>
-          <div class="steps" aria-label="Step 2 of 2"><span>01 · Your details</span><span class="line" aria-hidden="true"></span><strong>02 · Your email</strong></div>
-          <button class="back" id="edit" type="button">← Edit my details</button>
-          <h2 id="preview-title" tabindex="-1">Your email is ready.</h2>
-          <p class="preview-intro">Check your message below. Then open your email app and tap <strong>Send</strong> to contact us.</p>
-          <p class="email-label">To</p>
-          <p class="recipient"><a id="recipient" href="mailto:hi.tovice@gmail.com">hi.tovice@gmail.com</a></p>
-          <p class="email-label">Subject</p>
-          <p class="subject" id="email-subject"></p>
-          <label class="email-label" for="email-body">Message</label>
-          <textarea id="email-body" rows="11" readonly></textarea>
-          <a class="button" id="open-email" href="mailto:hi.tovice@gmail.com">Open email app <span aria-hidden="true">↗</span></a>
-          <p class="button-note">Your request is sent only when you tap Send in your email app.</p>
-          <details>
-            <summary>Email app didn’t open?</summary>
-            <p>Copy the email below and paste it into a new message in your preferred email service. The recipient and subject are included.</p>
-            <button class="button secondary" id="copy-email" type="button">Copy email details</button>
-            <p id="copy-status" role="status" aria-live="polite"></p>
-            <textarea id="copy-fallback" aria-label="Email details to copy manually" rows="12" readonly hidden></textarea>
-          </details>
-        </section>
-        <noscript>Please enable JavaScript to prepare your email, or email <a href="mailto:hi.tovice@gmail.com">hi.tovice@gmail.com</a> with your order number and the issue.</noscript>
+        <noscript>
+          <h2>We’re here to help.</h2>
+          <p>Open Amazon’s Your Orders and select your TOVICE purchase to find product support or return and refund options. Follow the prompts to contact the seller or Amazon Customer Service.</p>
+          <a class="button" href="https://www.amazon.com/gp/your-account/order-history" target="_blank" rel="noopener noreferrer">Open Amazon Your Orders</a>
+          <p class="hint">Enable JavaScript for our step-by-step support guide.</p>
+        </noscript>
       </section>
     </main>
-    <footer>
-      <p>Prefer to write to us directly?</p>
-      <a href="mailto:hi.tovice@gmail.com">hi.tovice@gmail.com</a>
-      <p class="small-print">This page prepares an email; it does not submit a return.<br>Your form details stay in this browser until you choose to email them.</p>
+    <footer id="guide-footer">
+      <p id="guide-note">This guide does not send a message or process a refund.<br>Your answers stay on this page until you copy and send them on Amazon.</p>
+      <p>For returns, you can always <a href="https://www.amazon.com/gp/your-account/order-history" target="_blank" rel="noopener noreferrer">view your options on Amazon</a>.</p>
     </footer>
   </div>
   <script>
     'use strict';
-    // Keep the QR destination /help/ unchanged when migrating the main website.
+    // Keep this file self-contained and keep the printed QR destination /help/ unchanged.
+    const AMAZON_ORDERS = 'https://www.amazon.com/gp/your-account/order-history';
+    const AMAZON_CONTACT_HELP = 'https://www.amazon.com/gp/help/customer/display.html?nodeId=GLC8ZMBWMBTR6QZZ';
     const SUPPORT_EMAIL = 'hi.tovice@gmail.com';
+    const PARTIAL_EMAIL_SUBJECT = 'TOVICE — 50% refund & keep request';
+    const KEEP_AGREEMENT = 'If I receive a 50% refund through Amazon, I’m happy to keep the organizer.';
     const form = document.getElementById('support-form');
-    const preview = document.getElementById('email-preview');
-    const nameInput = document.getElementById('customer-name');
-    const nameError = document.getElementById('name-error');
-    const order = document.getElementById('order');
-    const notes = document.getElementById('notes');
-    const emailBody = document.getElementById('email-body');
-    const copyStatus = document.getElementById('copy-status');
-    const copyFallback = document.getElementById('copy-fallback');
-    const sizeOffer = document.getElementById('size-offer');
-    const sizeSwap = document.getElementById('size-swap');
-    const orderError = document.getElementById('order-error');
-    let copyText = '';
-    const toCRLF = text => text.replace(/\r\n|\r|\n/g, '\r\n');
-    const mailto = (subject, body) => 'mailto:' + SUPPORT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    function updateSizeOffer() {
-      const data = new FormData(form);
-      const isSizeIssue = ['The organizer is too large', 'The organizer is too small'].includes(data.get('reason'));
-      const isExchange = data.get('request') === 'Exchange';
-      sizeOffer.hidden = !isSizeIssue;
-      document.getElementById('size-offer-choice').hidden = !isExchange;
-      document.getElementById('size-offer-switch').hidden = isExchange;
-      if (!isSizeIssue || !isExchange) sizeSwap.checked = false;
-      notes.required = sizeSwap.checked;
-      notes.setCustomValidity('');
-      document.getElementById('notes-label').textContent = sizeSwap.checked ? 'What could we improve?' : 'Anything else?';
-      document.getElementById('notes-optional').hidden = sizeSwap.checked;
-      notes.placeholder = sizeSwap.checked ? 'Tell us what would make this organizer work better for you…' : 'Share a suggestion or tell us a little more…';
-      document.getElementById('notes-hint').textContent = sizeSwap.checked
-        ? 'Please share a product suggestion for the free size offer. Up to 500 characters.'
-        : 'Your everyday experience helps us improve. Up to 500 characters.';
+    const screen = document.getElementById('screen');
+    const next = document.getElementById('next-step');
+    const previous = document.getElementById('previous-step');
+    const error = document.getElementById('form-error');
+    const state = { intent:'', issue:'', route:'', index:0, answers:{} };
+    let current = 'entry';
+    let renderVersion = 0;
+    const paths = {
+      fit:['bag','product','review'], expectation:['bag','product','detail','review'],
+      quality:['product','detail','review'], wrong:['ordered','received','review'],
+      use:['product','detail','review'], other:['product','detail','review'],
+      suggestion:['suggestion','review'], partial:['partial','review']
+    };
+    const labels = { bag:'Your bag', product:'Your order', detail:'The issue', ordered:'Your order', received:'What arrived', suggestion:'Your suggestion', partial:'Keeping your organizer', review:'Review & contact' };
+    const issues = [['fit','The fit isn’t right'],['expectation','It isn’t what I expected'],['quality','Quality issue or missing parts'],['wrong','I received the wrong item'],['use','Help using my organizer'],['other','Something else']];
+    const bags = [['neverfull','Louis Vuitton Neverfull'],['longchamp','Longchamp Le Pliage'],['coach','Coach'],['casemate','Case-Mate Jelly Tote'],['other','Another brand or model'],['regular','Regular / everyday tote'],['unknown','I’m not sure']];
+    const models = {
+      neverfull:[['MM','MM'],['GM','GM'],['PM','PM'],['other','Another version'],['unknown','Not sure']],
+      longchamp:[['S','S / Small'],['M','M / Medium'],['L','L / Large'],['other','Another version'],['unknown','Not sure']],
+      coach:[['city','City Tote'],['gallery','Gallery Tote'],['willow24','Willow Tote 24'],['willow38','Willow Work Tote 38'],['other','Another Coach bag'],['unknown','Not sure']]
+    };
+    const sizes = [['M','M'],['L','L'],['XL','XL'],['unknown','Not sure']];
+    const detailOptions = {
+      expectation:[['fit','Size or fit'],['material','Material, thickness or softness'],['color','Color or appearance'],['layout','Compartments or pocket layout'],['support','Support or shape'],['other','Something else']],
+      quality:[['damage','Damaged fabric or seams'],['fastener','Zipper or fastener problem'],['missing','Missing parts'],['stain','Stains or marks'],['other','Something else']],
+      use:[['placement','Placing it in my bag'],['pockets','Using the pockets / compartments'],['care','Cleaning or care'],['other','Something else']],
+      partial:[['fit','The fit isn’t quite right'],['material','Material or appearance'],['layout','Compartments or shape'],['minor','A minor quality issue'],['other','Something else']]
+    };
+    const expectations = {
+      fit:[['smaller','I expected it to be smaller'],['larger','I expected it to be larger'],['shorter','I expected it to be shorter'],['other','Something else']],
+      material:[['softer','Softer'],['firmer','Firmer'],['thinner','Thinner'],['thicker','Thicker'],['other','Something else']],
+      color:[['appearance','The appearance differs from the listing'],['wrong','I received a different color'],['other','Something else']],
+      support:[['structure','More support / structure'],['less','Less bulk in my bag'],['other','Something else']]
+    };
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const value = key => state.answers[key] || '';
+    const selectedLabel = (options, key) => (options || []).find(option => option[0] === value(key))?.[1] || '';
+    const external = (href, text, classes='button') => `<a class="${classes}" href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+    const title = (text, intro='') => `<h2 tabindex="-1" id="screen-title">${text}</h2>${intro ? `<p class="step-intro">${intro}</p>` : ''}`;
+    function choices(name, options, selected=value(name), compact=false, required=true) {
+      return `<div class="choice-grid${compact ? ' compact' : ''}">${options.map(([key,text,description]) => `<label class="choice"><input type="radio" name="${name}" value="${esc(key)}"${selected === key ? ' checked' : ''}${required ? ' required' : ''}><span>${text}${description ? `<small>${description}</small>` : ''}</span></label>`).join('')}</div>`;
     }
-    form.addEventListener('change', updateSizeOffer);
-    form.hidden = false;
-    nameInput.addEventListener('input', () => {
-      nameInput.setCustomValidity('');
-      nameInput.removeAttribute('aria-invalid');
-      nameError.hidden = true;
-    });
-    nameInput.addEventListener('invalid', () => {
-      nameInput.setAttribute('aria-invalid', 'true');
-      nameError.textContent = nameInput.validationMessage;
-      nameError.hidden = false;
-    });
-    order.addEventListener('input', () => {
-      order.setCustomValidity('');
-      order.removeAttribute('aria-invalid');
-      orderError.hidden = true;
-    });
-    order.addEventListener('invalid', () => {
-      order.setAttribute('aria-invalid', 'true');
-      orderError.textContent = order.validationMessage;
-      orderError.hidden = false;
-    });
-    notes.addEventListener('input', () => notes.setCustomValidity(''));
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const customerName = nameInput.value.trim();
-      nameInput.value = customerName;
-      nameInput.setCustomValidity(customerName ? '' : 'Please enter the name you’d like us to use.');
-      const orderNumber = order.value.trim();
-      order.value = orderNumber;
-      order.setCustomValidity(/^[0-9]{3}-[0-9]{7}-[0-9]{7}$/.test(orderNumber)
-        ? '' : 'Enter your Amazon order number in this format: 123-1234567-1234567.');
-      notes.setCustomValidity(sizeSwap.checked && !notes.value.trim()
-        ? 'Please share a product suggestion for the free size offer.' : '');
-      if (!form.reportValidity()) return;
-      nameInput.removeAttribute('aria-invalid');
-      nameError.hidden = true;
-      order.removeAttribute('aria-invalid');
-      orderError.hidden = true;
-      const data = new FormData(form);
-      const reason = data.get('reason');
-      const request = data.get('request');
-      const subject = 'TOVICE ' + request.toLowerCase() + ' request — Order ' + orderNumber;
-      const body = toCRLF([
-        'Hello TOVICE team,', '',
-        'I would like help with my purse organizer insert.', '',
-        'Order number: ' + orderNumber,
-        'Request: ' + request,
-        'Reason: ' + reason, '',
-        ...(sizeSwap.checked ? ['I would like a free different size and to keep my current organizer.', 'My product suggestions are below.', ''] : []),
-        'Details / suggestions:', notes.value.trim() || 'None added.', '',
-        'Please let me know how you can help.', '',
-        'Thank you,', customerName
-      ].join('\n'));
-      document.getElementById('email-subject').textContent = subject;
-      emailBody.value = body;
-      document.getElementById('open-email').href = mailto(subject, body);
-      copyText = 'To: ' + SUPPORT_EMAIL + '\r\nSubject: ' + subject + '\r\n\r\n' + body;
-      copyFallback.value = copyText;
-      copyFallback.hidden = true;
-      copyStatus.textContent = '';
-      preview.querySelector('details').open = false;
-      form.hidden = true;
-      preview.hidden = false;
-      document.getElementById('preview-title').focus();
-    });
-    document.getElementById('edit').addEventListener('click', () => {
-      preview.hidden = true;
-      form.hidden = false;
-      form.querySelector('input[name="request"]:checked').focus();
-    });
-    async function copyEmail(text, status, fallback) {
-      try {
-        await navigator.clipboard.writeText(text);
-        status.textContent = 'Copied. Paste into a new email, add the recipient and subject, then send.';
-      } catch {
-        status.textContent = 'Copy is unavailable here. Select and copy the details below.';
-        fallback.value = text;
-        fallback.hidden = false;
-        fallback.focus();
-        fallback.select();
+    function group(name, legend, options, compact=false, optional=false) {
+      return `<fieldset class="sub-question"><legend>${legend}${optional ? ' <span class="optional">(optional)</span>' : ''}</legend>${choices(name, options, value(name), compact, !optional)}</fieldset>`;
+    }
+    function textField(key, label, placeholder='', multiline=false, required=false) {
+      const labelText = `${label}${required ? '' : ' <span class="optional">(optional)</span>'}`;
+      return `<div class="sub-question"><label class="field-label" for="${key}">${labelText}</label>${multiline
+        ? `<textarea id="${key}" name="${key}" maxlength="800" rows="4"${required ? ' required' : ''} placeholder="${esc(placeholder)}">${esc(value(key))}</textarea>`
+        : `<input type="text" id="${key}" name="${key}" maxlength="150"${required ? ' required' : ''} value="${esc(value(key))}" placeholder="${esc(placeholder)}">`}</div>`;
+    }
+    function bagScreen() {
+      const brand = value('bag');
+      let html = title('Which bag is it for?', 'Choose the bag you wanted to use with your organizer.') + `<fieldset aria-labelledby="screen-title">${choices('bag',bags)}</fieldset>`;
+      if (models[brand]) html += group('model', 'Which model or size?', models[brand], true);
+      if (brand === 'longchamp' && ['S','M','L'].includes(value('model'))) html += group('handles', 'Handle style', [['long','Long handles / shoulder'],['short','Short handles / handheld'],['unknown','Not sure']], false, true);
+      if (brand === 'other' || value('model') === 'other') html += textField('bagOther','Bag name or version','You can leave this blank if you’re not sure');
+      if (brand === 'regular') html += textField('dimensions','Inside dimensions, if you know them','Length × width × height, in inches or cm');
+      if (brand && brand !== 'unknown') html += '<p class="hint">Bag size and TOVICE organizer size are different. This helps us understand your bag; it doesn’t confirm a fit.</p>';
+      return html;
+    }
+    function orderScreen() {
+      return title('What’s your Amazon order number?', 'We’ll use it to find your TOVICE order.') + textField('orderNumber','Amazon order number','e.g. 123-1234567-1234567',false,true) + `<p class="hint">You can find it in ${external(AMAZON_ORDERS,'Your Orders on Amazon','')}.</p>`;
+    }
+    function detailScreen() {
+      const route = state.route;
+      if (route === 'other') return title('What can we help with?') + textField('notes','Tell us a little about it','A short description is enough.',true,true);
+      const headings = { expectation:'What was different from what you expected?', quality:'What’s wrong with the organizer?', use:'What would you like help with?' };
+      let html = title(headings[route]) + `<fieldset aria-labelledby="screen-title">${choices('detail',detailOptions[route])}</fieldset>`;
+      if (route === 'expectation' && expectations[value('detail')]) html += group('expected','What were you expecting?',expectations[value('detail')],false,true);
+      const label = route === 'expectation' ? 'What would have worked better for you?' : 'Anything else we should know?';
+      html += textField('notes',label,'A short description is enough.',true);
+      if (route === 'quality') html += '<p class="hint">If a photo would help, you can add one when messaging on Amazon if attachments are available.</p>';
+      return html;
+    }
+    function handoff() {
+      return `<div class="sub-question"><p class="field-label">Send your message on Amazon</p><ol class="hint"><li>Copy your message.</li><li>Open <strong>Your Orders</strong> and select your TOVICE purchase. Choose the relevant product support or seller contact option and follow Amazon’s prompts.</li><li>Paste your message and send it there. You can add photos if Amazon offers attachments.</li></ol><p class="hint">Amazon may direct some orders to Customer Service. If you can’t find seller contact, <a href="${AMAZON_CONTACT_HELP}" target="_blank" rel="noopener noreferrer">see Amazon’s contact guide</a>.</p></div>`;
+    }
+    function returnScreen() {
+      return title('Choose your refund option', 'We’re sorry our organizer didn’t meet your needs. We’ll keep working to make our products better.') + `
+        <div class="refund-options">
+          <div>
+            <a class="button" id="refund-amazon" href="${AMAZON_ORDERS}" target="_blank" rel="noopener noreferrer">Refund now on Amazon</a>
+            <p class="button-note">Return your organizer through Amazon.</p>
+          </div>
+          <div>
+            <button class="button secondary" id="partial-refund" type="button">50% refund and keep it</button>
+            <p class="button-note">No return needed (no return shipping costs). Subject to order confirmation.</p>
+          </div>
+        </div>
+        <div class="return-contact">
+          <p>Need help with a return?</p>
+          <a id="return-email" href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>
+        </div>`;
+    }
+    function summaryText() {
+      const a = state.answers;
+      const lines = ['Hello TOVICE,',''];
+      const add = (label, text) => { if (text && text.trim()) lines.push(label + ': ' + text.trim()); };
+      const route = state.route;
+      const request = route === 'suggestion' ? 'I’d like to share a product suggestion.' : route === 'partial' ? 'I’d like to request a 50% partial refund of the item price I paid, processed through my original Amazon order.' : 'I’d like help with my TOVICE organizer.';
+      lines.push(request);
+      if (state.intent === 'support') {
+        add('Amazon order number',a.orderNumber);
+        add('Issue',issues.find(item => item[0] === route)?.[1]);
+      }
+      if (['fit','expectation'].includes(route)) {
+        add('Intended bag',selectedLabel(bags,'bag'));
+        add('Bag model / size',selectedLabel(models[a.bag],'model'));
+        if (a.bag === 'longchamp' && ['S','M','L'].includes(a.model)) add('Handles',selectedLabel([['long','Long / shoulder'],['short','Short / handheld'],['unknown','Not sure']],'handles'));
+        if (a.bag === 'other' || a.model === 'other') add('Bag details',a.bagOther);
+        if (a.bag === 'regular') add('Inside dimensions (as provided)',a.dimensions);
+      }
+      if (['expectation','quality','use','other'].includes(route)) {
+        add('Details',selectedLabel(detailOptions[route],'detail'));
+        if (route === 'expectation') add('Expected',selectedLabel(expectations[a.detail],'expected'));
+        add('More information',a.notes);
+      }
+      if (route === 'wrong') {
+        add('Size received',selectedLabel(sizes,'receivedSize')); add('Color received',a.receivedColor); add('What was different',a.notes);
+      }
+      if (route === 'suggestion') { add('Suggestion',a.suggestion); add('Related bag or organizer',a.related); }
+      if (route === 'partial') {
+        lines.push('Amazon order number: [Please add your order number before sending]');
+        add('Reason',selectedLabel(detailOptions.partial,'partialReason')); add('More information',a.notes);
+        lines.push('My confirmation: ' + KEEP_AGREEMENT);
+        lines.push('If a new quality issue arises, I can contact TOVICE for help. Amazon’s return policy still applies.');
+        lines.push('Please check my order and any previous refunds. I understand this request has not been approved or processed.');
+      }
+      lines.push('','Thank you.');
+      return lines.join('\n');
+    }
+    function emailReviewScreen() {
+      const body = summaryText();
+      const mailto = 'mailto:' + SUPPORT_EMAIL + '?subject=' + encodeURIComponent(PARTIAL_EMAIL_SUBJECT) + '&body=' + encodeURIComponent(body.replace(/\r\n|\r|\n/g,'\r\n'));
+      return title('Review & send your email', 'Check your request, then open your email app to send it.') + `
+        <p class="hint">To: <strong>${SUPPORT_EMAIL}</strong></p>
+        <p class="step-intro">We’ll confirm your request by email. If approved, we’ll issue your 50% refund through your original Amazon order.</p>
+        <label class="field-label" for="message-body">Your email</label>
+        <textarea class="message" id="message-body" rows="10" readonly>${esc(body)}</textarea>
+        <p class="hint">Add your Amazon order number in the email before sending.</p>
+        <div class="stack"><a class="button" id="open-email" href="${esc(mailto)}">Open email app to send</a></div>
+        <p class="button-note">Your email is sent only when you tap Send in your email app.</p>
+        <div class="stack"><button class="button secondary" id="copy-message" type="button">Copy email details</button><p class="hint copy-status" id="copy-status" role="status" aria-live="polite"></p></div>
+        <p class="hint">No email app? Copy the details into your preferred email service.</p>
+        <p class="return-link">Prefer to return it? ${external(AMAZON_ORDERS,'View return options','')}</p>`;
+    }
+    function reviewScreen() {
+      if (state.route === 'partial') return emailReviewScreen();
+      let html = title('Let’s get this to the right place.', 'Review your message, then copy and send it on Amazon.');
+      if (state.route === 'use' && value('detail') === 'placement') html += '<div class="note"><p><strong>A quick fit check</strong></p><p class="hint">Try placing the organizer in your empty bag without forcing it. If it presses against the sides or makes the bag hard to close, tell us in your message so we can help assess the fit.</p></div>';
+      html += `<label class="field-label" for="message-body">Your message</label><textarea class="message" id="message-body" rows="9" readonly>${esc(summaryText())}</textarea><div class="stack"><button class="button secondary" id="copy-message" type="button">1. Copy message</button><p class="hint copy-status" id="copy-status" role="status" aria-live="polite"></p></div>${handoff()}<div class="stack">${external(AMAZON_ORDERS,'2. Open Amazon Your Orders')}</div><p class="button-note">Your message is sent only when you send it on Amazon.</p>`;
+      return html;
+    }
+    function content() {
+      if (current === 'entry') return title('What would you like to do?', 'Choose what you need. We’ll take it from there.') + `<fieldset aria-labelledby="screen-title">${choices('intent',[['support','Get help with a product'],['return','Return or refund'],['suggestion','Share a suggestion']],state.intent)}</fieldset>` + (state.intent === 'support' ? `<fieldset class="sub-question"><legend>What do you need help with?</legend>${choices('issue',issues,state.issue)}</fieldset>` : '');
+      if (current === 'return') return returnScreen();
+      if (current === 'bag') return bagScreen();
+      if (current === 'product' || current === 'ordered') return orderScreen();
+      if (current === 'detail') return detailScreen();
+      if (current === 'received') return title('What arrived instead?', 'Choose the size on the organizer you received, or select “Not sure”.') + `<fieldset aria-labelledby="screen-title">${choices('receivedSize',sizes,value('receivedSize'),true)}</fieldset>` + textField('receivedColor','Color received') + textField('notes','What was different?','For example, the wrong size, color, or a different product.',true);
+      if (current === 'suggestion') return title('What could we do better?', 'We’d love to understand what would make our organizers work better for you.') + textField('suggestion','Your suggestion','Share your idea…',true,true) + textField('related','Bag or organizer this relates to','If relevant');
+      if (current === 'partial') return title('What didn’t work for you?', 'Request a 50% refund of the item price you paid and keep your organizer. If approved, your refund will be processed through your original Amazon order.') + `<fieldset aria-labelledby="screen-title">${choices('partialReason',detailOptions.partial)}</fieldset>` + textField('notes','Anything else we should know?','If you have already requested or received a refund, let us know.',true) + `<div class="sub-question"><label class="choice"><input type="checkbox" id="keep-confirm" name="keepConfirm" aria-describedby="keep-hint"${value('keepConfirm') ? ' checked' : ''}><span>${KEEP_AGREEMENT}</span></label></div><p class="hint" id="keep-hint">For a new quality issue, please contact us. Amazon’s return policy still applies.</p>`;
+      return reviewScreen();
+    }
+    function render(focus=true) {
+      renderVersion++;
+      error.hidden = true;
+      error.textContent = '';
+      screen.innerHTML = content();
+      screen.querySelector('#keep-confirm')?.setAttribute('required','');
+      screen.dataset.step = current;
+      document.getElementById('guide-footer').hidden = current === 'return';
+      const path = paths[state.route];
+      const inFlow = current !== 'entry' && current !== 'return';
+      document.getElementById('guide-note').innerHTML = state.route === 'partial' && inFlow
+        ? 'This guide prepares an email; it does not process a refund.<br>Your answers stay on this page until you choose to email them.'
+        : 'This guide does not send a message or process a refund.<br>Your answers stay on this page until you copy and send them on Amazon.';
+      document.getElementById('progress-header').hidden = !inFlow;
+      if (inFlow) {
+        const number = state.index + 1;
+        document.getElementById('step-count').textContent = `Step ${number} / ${path.length}`;
+        document.getElementById('step-label').textContent = current === 'review' && state.route === 'partial' ? 'Review & email' : labels[current];
+        const progress = document.getElementById('step-progress');
+        progress.max = path.length; progress.value = number; progress.textContent = `${number} of ${path.length}`;
+        progress.setAttribute('aria-valuetext',`Step ${number} of ${path.length}`);
+      }
+      previous.hidden = current === 'entry';
+      next.hidden = ['return','review'].includes(current);
+      next.textContent = inFlow && path[state.index + 1] === 'review'
+        ? (state.route === 'partial' ? 'Review & send email' : 'Review my message') : 'Continue';
+      document.getElementById('next-hint').hidden = next.hidden;
+      document.getElementById('next-hint').textContent = current === 'entry' ? 'Only a few steps, based on what you need.' : 'You can go back and change your answers.';
+      if (focus) {
+        document.getElementById('screen-title').focus({preventScroll:true});
+        document.querySelector('.card').scrollIntoView({behavior:'instant',block:'start'});
       }
     }
-    document.getElementById('copy-email').addEventListener('click', () => copyEmail(copyText, copyStatus, copyFallback));
+    function start(route) { state.route = route; state.index = 0; current = paths[route][0]; render(); }
+    function clear(...keys) { keys.forEach(key => delete state.answers[key]); }
+    function clearErrors() {
+      error.hidden = true;
+      screen.querySelectorAll('[aria-invalid]').forEach(field => {
+        field.removeAttribute('aria-invalid');
+        if (field.id === 'keep-confirm') field.setAttribute('aria-describedby','keep-hint');
+        else field.removeAttribute('aria-describedby');
+      });
+    }
+    function invalid(message) {
+      error.textContent = message; error.hidden = false;
+      screen.querySelectorAll('input,textarea:not([readonly])').forEach(field => {
+        if (!field.validity.valid || (field.required && !field.value.trim())) {
+          field.setAttribute('aria-invalid','true'); field.setAttribute('aria-describedby',field.id === 'keep-confirm' ? 'keep-hint form-error' : 'form-error');
+        }
+      });
+      error.focus(); return false;
+    }
+    function validate() {
+      for (const field of screen.querySelectorAll('input[type=text],textarea:not([readonly])')) {
+        if (field.value.length > field.maxLength) return invalid(`Please keep your answer within ${field.maxLength} characters.`);
+      }
+      if (current === 'entry') {
+        if (!state.intent) return invalid('Please choose what you’d like to do.');
+        if (state.intent === 'support' && !state.issue) return invalid('Please choose what you need help with.');
+      } else if (current === 'bag') {
+        if (!value('bag')) return invalid('Please choose a bag, or select “I’m not sure”.');
+        if (models[value('bag')] && !value('model')) return invalid('Please choose a model or size, or select “Not sure”.');
+      } else if (current === 'product' || current === 'ordered') {
+        if (!value('orderNumber').trim()) return invalid('Please enter your Amazon order number.');
+      } else if (current === 'received') {
+        if (!value('receivedSize')) return invalid('Please choose a TOVICE size, or select “Not sure”.');
+      } else if (current === 'detail') {
+        if (state.route !== 'other' && !value('detail')) return invalid('Please choose the option that best describes your question.');
+        if (state.route === 'other' && !value('notes').trim()) return invalid('Please add a short description so we can help.');
+      } else if (current === 'suggestion' && !value('suggestion').trim()) return invalid('Please add your suggestion before continuing.');
+      else if (current === 'partial' && !value('partialReason')) return invalid('Please choose the reason that best describes your issue.');
+      else if (current === 'partial' && !value('keepConfirm')) return invalid('Please confirm you’re happy to keep the organizer after receiving your 50% refund through Amazon.');
+      return true;
+    }
+    form.addEventListener('input', event => {
+      if (event.target.matches('input[type=text],textarea:not([readonly])')) {
+        state.answers[event.target.name] = event.target.value;
+        clearErrors();
+      }
+    });
+    form.addEventListener('change', event => {
+      const input = event.target;
+      if (input.type === 'checkbox') { state.answers[input.name] = input.checked; clearErrors(); return; }
+      if (input.type !== 'radio') return;
+      const name = input.name, chosen = input.value;
+      if (name === 'intent') {
+        if (state.intent !== chosen) { state.answers = {}; state.issue = ''; state.route = ''; }
+        state.intent = chosen;
+      } else if (name === 'issue') {
+        if (state.issue !== chosen) state.answers = {};
+        state.issue = chosen;
+      } else {
+        if (value(name) !== chosen) {
+          if (name === 'bag') clear('model','handles','bagOther','dimensions');
+          if (name === 'model') clear('handles','bagOther');
+          if (name === 'detail') clear('expected');
+        }
+        state.answers[name] = chosen;
+      }
+      render(false);
+      // Preserve keyboard position after revealing choices on the same step.
+      Array.from(screen.querySelectorAll('input[type=radio]')).find(el => el.name === name && el.value === chosen)?.focus({preventScroll:true});
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (['review','return'].includes(current) || !validate()) return;
+      if (current === 'entry') {
+        if (state.intent === 'return') { state.route = ''; current = 'return'; render(); }
+        else start(state.intent === 'support' ? state.issue : 'suggestion');
+      } else { state.index++; current = paths[state.route][state.index]; render(); }
+    });
+    previous.addEventListener('click', () => {
+      if (current === 'return') { current = 'entry'; state.route = ''; }
+      else if (state.index === 0) { current = state.intent === 'return' ? 'return' : 'entry'; }
+      else { state.index--; current = paths[state.route][state.index]; }
+      render();
+    });
+    screen.addEventListener('click', async event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.id === 'partial-refund') {
+        if (state.route !== 'partial') state.answers = {};
+        start('partial');
+      }
+      if (button.id === 'copy-message') {
+        const version = renderVersion;
+        const message = document.getElementById('message-body');
+        const status = document.getElementById('copy-status');
+        const isEmail = state.route === 'partial';
+        const copyText = isEmail ? 'To: ' + SUPPORT_EMAIL + '\nSubject: ' + PARTIAL_EMAIL_SUBJECT + '\n\n' + summaryText() : message.value;
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+          await navigator.clipboard.writeText(copyText);
+          if (renderVersion === version) status.textContent = isEmail
+            ? 'Copied. Paste into your email service, add your order number and send.'
+            : 'Copied. Open Amazon, paste your message and send it there.';
+        } catch (_) {
+          if (renderVersion !== version) return;
+          if (isEmail) message.value = copyText;
+          message.focus(); message.select(); message.setSelectionRange(0,message.value.length);
+          status.textContent = isEmail
+            ? 'Please copy the selected email details manually. Add your order number before sending.'
+            : 'Please copy the selected message manually, then paste and send it on Amazon.';
+        }
+      }
+    });
+    form.hidden = false;
+    render(false);
   </script>
 </body>
 </html>
